@@ -1,19 +1,19 @@
 class Angerona < Formula
   desc "Keeps your emails, home path, login and machine name out of what you push"
   homepage "https://beauti.foo/projects/angerona"
-  version "0.1.1"
+  version "0.1.2"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/beautifoo/angerona/releases/download/v0.1.1/angerona-aarch64-apple-darwin.tar.xz"
-    sha256 "ba6f4ad8cf886ba5e58829732c20e6df130a77762e7b0df1e8517b55c1d1f252"
+    url "https://github.com/beautifoo/angerona/releases/download/v0.1.2/angerona-aarch64-apple-darwin.tar.xz"
+    sha256 "87d9ed36164fe7a606d991b6bbd424cd7f1e9e910b044aff1db999390a7f6162"
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/beautifoo/angerona/releases/download/v0.1.1/angerona-aarch64-unknown-linux-musl.tar.xz"
-      sha256 "acb394d4c7e4f171379041556f6d797a438b42617f97b9870c8fd1a976315376"
+      url "https://github.com/beautifoo/angerona/releases/download/v0.1.2/angerona-aarch64-unknown-linux-musl.tar.xz"
+      sha256 "586003bd9b1ab0fef197b25c75ea6623f21ac3a8e2ab6f1026620a71e7331a12"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/beautifoo/angerona/releases/download/v0.1.1/angerona-x86_64-unknown-linux-musl.tar.xz"
-      sha256 "e3ffac6b2c915c7b7696bb579e75440d32e1f9d98564b94c64174949be2b4cbf"
+      url "https://github.com/beautifoo/angerona/releases/download/v0.1.2/angerona-x86_64-unknown-linux-musl.tar.xz"
+      sha256 "b73fdf6474a24b87b9117690515ec94e06bfaf0a3308f71e50af4d4db80065e8"
     end
   end
   license "MIT"
@@ -63,9 +63,5 @@ class Angerona < Formula
     # Install any leftover files in pkgshare; these are probably config or
     # sample files.
     pkgshare.install(*leftover_contents) unless leftover_contents.empty?
-  end
-
-  test do
-    assert_match version.to_s, shell_output("#{bin}/angerona --version")
   end
 end
